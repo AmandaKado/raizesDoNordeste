@@ -1,5 +1,5 @@
-import { prisma } from '../../infrastructure/database/prisma';
-import { AppError } from '../../domain/errors/AppError';
+import { prisma } from '../infrastructure/database/prisma';
+import { AppError } from '../domain/errors/AppError';
 
 export const METODOS_PAGAMENTO_VALIDOS = [
   'PIX_MOCK',
