@@ -5,13 +5,13 @@ import { AppError } from '../../domain/errors/AppError';
 export type CanalPedidoType = 'APP' | 'TOTEM' | 'BALCAO' | 'PICKUP' | 'WEB';
 
 export interface CriarPedidoItemInput {
-  produtoId: string;
+  produtoId: number;
   quantidade: number;
 }
 
 export interface CriarPedidoInput {
-  usuarioId: string;
-  unidadeId: string;
+  usuarioId: number;
+  unidadeId: number;
   canal: CanalPedidoType;
   metodoPagamento?: string;
   itens: CriarPedidoItemInput[];
@@ -27,55 +27,69 @@ export class PedidoService {
       itens,
     } = input;
 
-    if (!itens || itens.length === 0) {
+    if (!Array.isArray(itens) || itens.length === 0) {
       throw new AppError(
-        400,
         'VALIDATION_ERROR',
         'O pedido deve conter ao menos um item.',
+        400,
       );
     }
 
     for (const item of itens) {
-      if (!Number.isInteger(item.quantidade) || item.quantidade <= 0) {
+      if (
+        !Number.isInteger(item.produtoId) ||
+        item.produtoId <= 0 ||
+        !Number.isInteger(item.quantidade) ||
+        item.quantidade <= 0
+      ) {
         throw new AppError(
-          400,
           'VALIDATION_ERROR',
-          `Quantidade inválida para o produto ${item.produtoId}.`,
+          `Item inválido no pedido (produtoId: ${item.produtoId}, quantidade: ${item.quantidade}).`,
+          400,
         );
       }
     }
 
     return prisma.$transaction(async (tx) => {
-      const usuario = await tx.usuario.findUnique({ where: { id: usuarioId } });
+      const usuario = await tx.usuario.findUnique({
+        where: { id: usuarioId },
+      });
       if (!usuario) {
         throw new AppError(
-          404,
           'NOT_FOUND',
           `Usuário ${usuarioId} não encontrado.`,
+          404,
         );
       }
 
-      const unidade = await tx.unidade.findUnique({ where: { id: unidadeId } });
+      const unidade = await tx.unidade.findUnique({
+        where: { id: unidadeId },
+      });
       if (!unidade || !unidade.ativa) {
         throw new AppError(
-          404,
           'NOT_FOUND',
           `Unidade ${unidadeId} não encontrada ou inativa.`,
+          404,
         );
       }
 
-      const produtoIds = itens.map((i) => i.produtoId);
+      const produtoIds = itens.map((item) => item.produtoId);
       const produtos = await tx.produto.findMany({
-        where: { id: { in: produtoIds }, ativo: true },
+        where: {
+          id: { in: produtoIds },
+          ativo: true,
+        },
       });
 
-      const produtoMap = new Map(produtos.map((p) => [p.id, p]));
+      const produtoMap = new Map(
+        produtos.map((produto) => [produto.id, produto]),
+      );
       for (const item of itens) {
         if (!produtoMap.has(item.produtoId)) {
           throw new AppError(
-            404,
             'NOT_FOUND',
             `Produto ${item.produtoId} não encontrado ou inativo.`,
+            404,
           );
         }
       }
@@ -86,10 +100,12 @@ export class PedidoService {
           produtoId: { in: produtoIds },
         },
       });
-      const estoqueMap = new Map(estoques.map((e) => [e.produtoId, e]));
+      const estoqueMap = new Map(
+        estoques.map((registro) => [registro.produtoId, registro]),
+      );
 
       const conflitos: Array<{
-        produtoId: string;
+        produtoId: number;
         produtoNome: string;
         solicitado: number;
         disponivel: number;
@@ -112,16 +128,16 @@ export class PedidoService {
 
       if (conflitos.length > 0) {
         throw new AppError(
-          409,
           'INSUFFICIENT_STOCK',
           'Estoque insuficiente na unidade selecionada para um ou mais itens.',
+          409,
           conflitos,
         );
       }
 
       let totalDecimal = new Prisma.Decimal(0);
       const itensParaCriar: Array<{
-        produtoId: string;
+        produtoId: number;
         quantidade: number;
         precoUnit: Prisma.Decimal;
       }> = [];
@@ -160,7 +176,7 @@ export class PedidoService {
           canal: canal as never,
           status: 'CONFIRMADO',
           total: totalDecimal,
-          itens: {
+          itempedido: {
             create: itensParaCriar,
           },
           pagamento: {
@@ -173,7 +189,7 @@ export class PedidoService {
         },
         include: {
           unidade: true,
-          itens: {
+          itempedido: {
             include: {
               produto: true,
             },
