@@ -1,20 +1,41 @@
 {
-  "ProdutoInput": {
-    "type": "object",
-    "required": ["nome", "preco"],
-    "properties": {
-      "nome": {
-        "type": "string",
-        "example": "Cuscuz Recheado com Carne de Sol"
-      },
-      "preco": {
-        "type": "number",
-        "format": "float",
-        "example": 24.9
-      },
-      "ativo": {
-        "type": "boolean",
-        "example": true
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Raízes do Nordeste API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Verifica a saúde da API",
+        "responses": {
+          "200": {
+            "description": "API operacional"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProdutoInput": {
+        "type": "object",
+        "required": ["nome", "preco"],
+        "properties": {
+          "nome": {
+            "type": "string",
+            "example": "Cuscuz Recheado com Carne de Sol"
+          },
+          "preco": {
+            "type": "number",
+            "format": "float",
+            "example": 24.9
+          },
+          "ativo": {
+            "type": "boolean",
+            "example": true
+          }
+        }
       }
     }
   }
