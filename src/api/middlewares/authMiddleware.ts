@@ -7,6 +7,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'raizes-do-nordeste-secret';
 export interface UsuarioAutenticado {
   id: number;
   email: string;
+  role?: string;
   perfil?: string;
 }
 
@@ -51,11 +52,16 @@ export function authMiddleware(
       throw new AppError('UNAUTHORIZED', 'Token inválido ou malformado.', 401);
     }
 
+    const roleValue = decoded.role ?? decoded.perfil;
+
     req.usuario = {
       id,
       email: String(decoded.email ?? ''),
-      ...(decoded.perfil !== undefined
-        ? { perfil: String(decoded.perfil) }
+      ...(roleValue !== undefined
+        ? {
+            role: String(roleValue),
+            perfil: String(roleValue),
+          }
         : {}),
     };
 
