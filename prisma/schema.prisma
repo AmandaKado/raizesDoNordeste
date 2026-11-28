@@ -1,3 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
 datasource db {
   provider = "mysql"
+}
+
+enum CanalPedido {
+  APP
+  TOTEM
+  BALCAO
+  PICKUP
+  WEB
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  email     String   @unique
+  senhaHash String
+  role      String   @default("CLIENTE")
+  criadoEm  DateTime @default(now())
+  pedidos   Pedido[]
+}
+
+model Unidade {
+  id        Int       @id @default(autoincrement())
+  nome      String
+  cidade    String
+  ativa     Boolean   @default(true)
+  estoques  Estoque[]
+  pedidos   Pedido[]
+}
+
+model Produto {
+  id        Int          @id @default(autoincrement())
+  nome      String
+  preco     Decimal      @db.Decimal(10, 2)
+  ativo     Boolean      @default(true)
+  estoques  Estoque[]
+  itens     ItemPedido[]
+}
+
+model Estoque {
+  id         Int     @id @default(autoincrement())
+  unidadeId  Int
+  produtoId  Int
+  quantidade Int     @default(0)
+  unidade    Unidade @relation(fields: [unidadeId], references: [id])
+  produto    Produto @relation(fields: [produtoId], references: [id])
+
+  @@unique([unidadeId, produtoId])
+}
+
+model Pedido {
+  id        Int          @id @default(autoincrement())
+  usuarioId Int
+  unidadeId Int
+  canal     CanalPedido
+  status    String       @default("CRIADO")
+  total     Decimal      @db.Decimal(10, 2)
+  criadoEm  DateTime     @default(now())
+  usuario   Usuario      @relation(fields: [usuarioId], references: [id])
+  unidade   Unidade      @relation(fields: [unidadeId], references: [id])
+  itens     ItemPedido[]
+  pagamento Pagamento?
+}
+
+model ItemPedido {
+  id         Int     @id @default(autoincrement())
+  pedidoId   Int
+  produtoId  Int
+  quantidade Int
+  precoUnit  Decimal @db.Decimal(10, 2)
+  pedido     Pedido  @relation(fields: [pedidoId], references: [id])
+  produto    Produto @relation(fields: [produtoId], references: [id])
+}
+
+model Pagamento {
+  id        Int      @id @default(autoincrement())
+  pedidoId  Int      @unique
+  metodo    String
+  status    String   @default("APROVADO")
+  valor     Decimal  @db.Decimal(10, 2)
+  criadoEm  DateTime @default(now())
+  pedido    Pedido   @relation(fields: [pedidoId], references: [id])
 }
