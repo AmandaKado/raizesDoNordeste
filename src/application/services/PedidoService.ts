@@ -1,16 +1,18 @@
-import { CanalPedido, Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import { prisma } from '../../infrastructure/database/prisma';
 import { AppError } from '../../domain/errors/AppError';
 
+export type CanalPedidoType = 'APP' | 'TOTEM' | 'BALCAO' | 'PICKUP' | 'WEB';
+
 export interface CriarPedidoItemInput {
-  produtoId: number;
+  produtoId: string;
   quantidade: number;
 }
 
 export interface CriarPedidoInput {
-  usuarioId: number;
-  unidadeId: number;
-  canal: CanalPedido;
+  usuarioId: string;
+  unidadeId: string;
+  canal: CanalPedidoType;
   metodoPagamento?: string;
   itens: CriarPedidoItemInput[];
 }
@@ -87,7 +89,7 @@ export class PedidoService {
       const estoqueMap = new Map(estoques.map((e) => [e.produtoId, e]));
 
       const conflitos: Array<{
-        produtoId: number;
+        produtoId: string;
         produtoNome: string;
         solicitado: number;
         disponivel: number;
@@ -119,7 +121,7 @@ export class PedidoService {
 
       let totalDecimal = new Prisma.Decimal(0);
       const itensParaCriar: Array<{
-        produtoId: number;
+        produtoId: string;
         quantidade: number;
         precoUnit: Prisma.Decimal;
       }> = [];
@@ -155,7 +157,7 @@ export class PedidoService {
         data: {
           usuarioId,
           unidadeId,
-          canal,
+          canal: canal as never,
           status: 'CONFIRMADO',
           total: totalDecimal,
           itens: {
