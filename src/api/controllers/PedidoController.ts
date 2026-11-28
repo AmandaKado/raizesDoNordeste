@@ -21,22 +21,22 @@ export class PedidoController {
 
       if (!canal || !canaisValidos.includes(canal)) {
         throw new AppError(
-          400,
           'VALIDATION_ERROR',
           `Canal inválido. Use um dos valores: ${canaisValidos.join(', ')}.`,
+          400,
         );
       }
 
       const itensNormalizados = Array.isArray(itens)
         ? itens.map((item: any) => ({
-            produtoId: String(item.produtoId),
+            produtoId: Number(item.produtoId),
             quantidade: Number(item.quantidade),
           }))
         : [];
 
       const pedido = await pedidoService.criarPedido({
-        usuarioId: String(usuarioId),
-        unidadeId: String(unidadeId),
+        usuarioId: Number(usuarioId),
+        unidadeId: Number(unidadeId),
         canal: canal as CanalPedidoType,
         metodoPagamento,
         itens: itensNormalizados,
