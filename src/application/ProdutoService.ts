@@ -1,17 +1,15 @@
 import { Prisma } from '@prisma/client';
-import { prisma } from '../../infrastructure/database/prisma';
-import { AppError } from '../../domain/errors/AppError';
+import { prisma } from '../infrastructure/database/prisma';
+import { AppError } from '../domain/errors/AppError';
 
 export interface CriarProdutoInput {
   nome: string;
-  descricao?: string | null;
   preco: number;
   ativo?: boolean;
 }
 
 export interface AtualizarProdutoInput {
   nome?: string;
-  descricao?: string | null;
   preco?: number;
   ativo?: boolean;
 }
@@ -87,10 +85,6 @@ export class ProdutoService {
     return prisma.produto.create({
       data: {
         nome: nomeLimpo,
-        descricao:
-          input.descricao !== undefined && input.descricao !== null
-            ? String(input.descricao).trim()
-            : null,
         preco: precoDecimal,
         ativo: input.ativo !== undefined ? Boolean(input.ativo) : true,
       },
@@ -124,11 +118,6 @@ export class ProdutoService {
         );
       }
       data.nome = nomeLimpo;
-    }
-
-    if (input.descricao !== undefined) {
-      data.descricao =
-        input.descricao !== null ? String(input.descricao).trim() : null;
     }
 
     if (input.preco !== undefined) {

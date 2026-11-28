@@ -1,6 +1,6 @@
 import { Prisma } from '@prisma/client';
-import { prisma } from '../../infrastructure/database/prisma';
-import { AppError } from '../../domain/errors/AppError';
+import { prisma } from '../infrastructure/database/prisma';
+import { AppError } from '../domain/errors/AppError';
 
 export type CanalPedidoType = 'APP' | 'TOTEM' | 'BALCAO' | 'PICKUP' | 'WEB';
 
