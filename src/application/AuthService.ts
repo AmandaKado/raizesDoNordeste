@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import { prisma } from '../../infrastructure/database/prisma';
-import { AppError } from '../../domain/errors/AppError';
+import { prisma } from '../infrastructure/database/prisma';
+import { AppError } from '../domain/errors/AppError';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'raizes-do-nordeste-secret';
 const JWT_EXPIRES_IN = '8h';
@@ -10,6 +10,7 @@ export interface RegistrarUsuarioInput {
   nome: string;
   email: string;
   senha: string;
+  role?: string;
   perfil?: string;
 }
 
@@ -20,7 +21,8 @@ export interface LoginInput {
 
 export class AuthService {
   async registrar(input: RegistrarUsuarioInput) {
-    const { nome, email, senha, perfil } = input;
+    const { nome, email, senha, role, perfil } = input;
+    const roleRecebida = role ?? perfil;
 
     if (!nome || !email || !senha) {
       throw new AppError(
@@ -60,13 +62,14 @@ export class AuthService {
         nome: nomeLimpo,
         email: emailNormalizado,
         senhaHash,
-        ...(perfil !== undefined ? { perfil: String(perfil) as never } : {}),
+        ...(roleRecebida !== undefined ? { role: String(roleRecebida) } : {}),
       },
       select: {
         id: true,
         nome: true,
+        criadoEm: true,
         email: true,
-        perfil: true,
+        role: true,
       },
     });
 
@@ -104,7 +107,7 @@ export class AuthService {
       {
         sub: usuario.id,
         email: usuario.email,
-        perfil: usuario.perfil,
+        role: usuario.role,
       },
       JWT_SECRET,
       { expiresIn: JWT_EXPIRES_IN },
@@ -116,7 +119,7 @@ export class AuthService {
         id: usuario.id,
         nome: usuario.nome,
         email: usuario.email,
-        perfil: usuario.perfil,
+        role: usuario.role,
       },
     };
   }

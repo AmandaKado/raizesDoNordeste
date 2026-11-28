@@ -10,7 +10,8 @@ const JWT_EXPIRES_IN = '8h';
 export class AuthController {
   async registrar(req: Request, res: Response, next: NextFunction) {
     try {
-      const { nome, email, senha, perfil } = req.body;
+      const { nome, email, senha, perfil, role } = req.body;
+      const roleRecebida = role ?? perfil;
 
       if (!nome || !email || !senha) {
         throw new AppError(
@@ -41,13 +42,15 @@ export class AuthController {
           nome: String(nome).trim(),
           email: emailNormalizado,
           senhaHash,
-          ...(perfil ? { perfil } : {}),
+          ...(roleRecebida ? { role: String(roleRecebida) } : {}),
         },
         select: {
           id: true,
           nome: true,
+          criadoEm: true,
           email: true,
-          perfil: true,
+          senhaHash: false,
+          role: true,
         },
       });
 
@@ -92,7 +95,7 @@ export class AuthController {
         {
           sub: usuario.id,
           email: usuario.email,
-          perfil: usuario.perfil,
+          role: usuario.role,
         },
         JWT_SECRET,
         { expiresIn: JWT_EXPIRES_IN },
@@ -104,7 +107,7 @@ export class AuthController {
           id: usuario.id,
           nome: usuario.nome,
           email: usuario.email,
-          perfil: usuario.perfil,
+          role: usuario.role,
         },
       });
     } catch (error) {

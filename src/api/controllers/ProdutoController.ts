@@ -53,7 +53,7 @@ export class ProdutoController {
 
   async criar(req: Request, res: Response, next: NextFunction) {
     try {
-      const { nome, descricao, preco, ativo = true } = req.body;
+      const { nome, preco, ativo = true } = req.body;
 
       if (!nome || String(nome).trim().length === 0) {
         throw new AppError(
@@ -75,7 +75,6 @@ export class ProdutoController {
       const produto = await prisma.produto.create({
         data: {
           nome: String(nome).trim(),
-          descricao: descricao ? String(descricao).trim() : null,
           preco: new Prisma.Decimal(precoNum.toFixed(2)),
           ativo: Boolean(ativo),
         },
@@ -100,7 +99,7 @@ export class ProdutoController {
         throw new AppError('NOT_FOUND', `Produto ${id} não encontrado.`, 404);
       }
 
-      const { nome, descricao, preco, ativo } = req.body;
+      const { nome, preco, ativo } = req.body;
       const data: Prisma.produtoUpdateInput = {};
 
       if (nome !== undefined) {
@@ -112,10 +111,6 @@ export class ProdutoController {
           );
         }
         data.nome = String(nome).trim();
-      }
-
-      if (descricao !== undefined) {
-        data.descricao = descricao ? String(descricao).trim() : null;
       }
 
       if (preco !== undefined) {
