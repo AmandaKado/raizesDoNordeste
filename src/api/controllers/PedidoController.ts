@@ -1,10 +1,10 @@
 import { Request, Response, NextFunction } from 'express';
-import { CanalPedido } from '@prisma/client';
 import { PedidoService } from '../../application/services/PedidoService';
 import { AppError } from '../../domain/errors/AppError';
 
 const pedidoService = new PedidoService();
-const canaisValidos = Object.values(CanalPedido);
+const canaisValidos = ['APP', 'TOTEM', 'BALCAO', 'PICKUP', 'WEB'] as const;
+type CanalValido = (typeof canaisValidos)[number];
 
 export class PedidoController {
   async criar(req: Request, res: Response, next: NextFunction) {
@@ -22,7 +22,7 @@ export class PedidoController {
       const pedido = await pedidoService.criarPedido({
         usuarioId: Number(usuarioId),
         unidadeId: Number(unidadeId),
-        canal,
+        canal: canal as CanalValido,
         metodoPagamento,
         itens,
       });
