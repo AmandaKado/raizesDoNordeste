@@ -1,10 +1,18 @@
 import { Request, Response, NextFunction } from 'express';
-import { PedidoService } from '../../application/services/PedidoService';
+import {
+  PedidoService,
+  CanalPedidoType,
+} from '../../application/services/PedidoService';
 import { AppError } from '../../domain/errors/AppError';
 
 const pedidoService = new PedidoService();
-const canaisValidos = ['APP', 'TOTEM', 'BALCAO', 'PICKUP', 'WEB'] as const;
-type CanalValido = (typeof canaisValidos)[number];
+const canaisValidos: readonly CanalPedidoType[] = [
+  'APP',
+  'TOTEM',
+  'BALCAO',
+  'PICKUP',
+  'WEB',
+];
 
 export class PedidoController {
   async criar(req: Request, res: Response, next: NextFunction) {
@@ -19,12 +27,19 @@ export class PedidoController {
         );
       }
 
+      const itensNormalizados = Array.isArray(itens)
+        ? itens.map((item: any) => ({
+            produtoId: String(item.produtoId),
+            quantidade: Number(item.quantidade),
+          }))
+        : [];
+
       const pedido = await pedidoService.criarPedido({
-        usuarioId: Number(usuarioId),
-        unidadeId: Number(unidadeId),
-        canal: canal as CanalValido,
+        usuarioId: String(usuarioId),
+        unidadeId: String(unidadeId),
+        canal: canal as CanalPedidoType,
         metodoPagamento,
-        itens,
+        itens: itensNormalizados,
       });
 
       return res.status(201).json(pedido);
