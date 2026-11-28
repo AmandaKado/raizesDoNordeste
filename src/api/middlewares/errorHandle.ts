@@ -1,24 +1,36 @@
 import { Request, Response, NextFunction } from 'express';
+import { AppError } from '../../domain/errors/AppError';
 
-export function errorHandler(
-  err: any,
+export function errorHandle(
+  err: unknown,
   _req: Request,
   res: Response,
   _next: NextFunction,
 ) {
-  const statusCode = typeof err?.statusCode === 'number' ? err.statusCode : 500;
-  const code =
-    typeof err?.code === 'string' ? err.code : 'INTERNAL_SERVER_ERROR';
-  const message =
-    typeof err?.message === 'string'
+  if (err instanceof AppError) {
+    return res.status(err.statusCode).json({
+      error: {
+        code: err.code,
+        message: err.message,
+        ...(err.details !== undefined ? { details: err.details } : {}),
+      },
+    });
+  }
+
+  const fallbackStatusCode =
+    typeof (err as { statusCode?: unknown })?.statusCode === 'number'
+      ? (err as { statusCode: number }).statusCode
+      : 500;
+
+  const fallbackMessage =
+    err instanceof Error && err.message
       ? err.message
       : 'Erro interno do servidor.';
 
-  return res.status(statusCode).json({
+  return res.status(fallbackStatusCode).json({
     error: {
-      code,
-      message,
-      ...(err?.details !== undefined ? { details: err.details } : {}),
+      code: 'INTERNAL_SERVER_ERROR',
+      message: fallbackMessage,
     },
   });
 }
