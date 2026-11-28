@@ -6,83 +6,90 @@ datasource db {
   provider = "mysql"
 }
 
-enum CanalPedido {
-  APP
-  TOTEM
-  BALCAO
-  PICKUP
-  WEB
-}
-
-model Usuario {
-  id        Int      @id @default(autoincrement())
-  nome      String
-  email     String   @unique
-  senhaHash String
-  role      String   @default("CLIENTE")
-  criadoEm  DateTime @default(now())
-  pedidos   Pedido[]
-}
-
-model Unidade {
-  id        Int       @id @default(autoincrement())
-  nome      String
-  cidade    String
-  ativa     Boolean   @default(true)
-  estoques  Estoque[]
-  pedidos   Pedido[]
-}
-
-model Produto {
-  id        Int          @id @default(autoincrement())
-  nome      String
-  preco     Decimal      @db.Decimal(10, 2)
-  ativo     Boolean      @default(true)
-  estoques  Estoque[]
-  itens     ItemPedido[]
-}
-
-model Estoque {
+model estoque {
   id         Int     @id @default(autoincrement())
   unidadeId  Int
   produtoId  Int
   quantidade Int     @default(0)
-  unidade    Unidade @relation(fields: [unidadeId], references: [id])
-  produto    Produto @relation(fields: [produtoId], references: [id])
+  produto    produto @relation(fields: [produtoId], references: [id], map: "Estoque_produtoId_fkey")
+  unidade    unidade @relation(fields: [unidadeId], references: [id], map: "Estoque_unidadeId_fkey")
 
-  @@unique([unidadeId, produtoId])
+  @@unique([unidadeId, produtoId], map: "Estoque_unidadeId_produtoId_key")
+  @@index([produtoId], map: "Estoque_produtoId_fkey")
 }
 
-model Pedido {
-  id        Int          @id @default(autoincrement())
-  usuarioId Int
-  unidadeId Int
-  canal     CanalPedido
-  status    String       @default("CRIADO")
-  total     Decimal      @db.Decimal(10, 2)
-  criadoEm  DateTime     @default(now())
-  usuario   Usuario      @relation(fields: [usuarioId], references: [id])
-  unidade   Unidade      @relation(fields: [unidadeId], references: [id])
-  itens     ItemPedido[]
-  pagamento Pagamento?
-}
-
-model ItemPedido {
+model itempedido {
   id         Int     @id @default(autoincrement())
   pedidoId   Int
   produtoId  Int
   quantidade Int
   precoUnit  Decimal @db.Decimal(10, 2)
-  pedido     Pedido  @relation(fields: [pedidoId], references: [id])
-  produto    Produto @relation(fields: [produtoId], references: [id])
+  pedido     pedido  @relation(fields: [pedidoId], references: [id], map: "ItemPedido_pedidoId_fkey")
+  produto    produto @relation(fields: [produtoId], references: [id], map: "ItemPedido_produtoId_fkey")
+
+  @@index([pedidoId], map: "ItemPedido_pedidoId_fkey")
+  @@index([produtoId], map: "ItemPedido_produtoId_fkey")
 }
 
-model Pagamento {
+model pagamento {
+  id       Int      @id @default(autoincrement())
+  pedidoId Int      @unique(map: "Pagamento_pedidoId_key")
+  metodo   String
+  status   String   @default("APROVADO")
+  valor    Decimal  @db.Decimal(10, 2)
+  criadoEm DateTime @default(now())
+  pedido   pedido   @relation(fields: [pedidoId], references: [id], map: "Pagamento_pedidoId_fkey")
+}
+
+model pedido {
+  id         Int          @id @default(autoincrement())
+  usuarioId  Int
+  unidadeId  Int
+  canal      pedido_canal
+  status     String       @default("CRIADO")
+  total      Decimal      @db.Decimal(10, 2)
+  criadoEm   DateTime     @default(now())
+  itempedido itempedido[]
+  pagamento  pagamento?
+  unidade    unidade      @relation(fields: [unidadeId], references: [id], map: "Pedido_unidadeId_fkey")
+  usuario    usuario      @relation(fields: [usuarioId], references: [id], map: "Pedido_usuarioId_fkey")
+
+  @@index([unidadeId], map: "Pedido_unidadeId_fkey")
+  @@index([usuarioId], map: "Pedido_usuarioId_fkey")
+}
+
+model produto {
+  id         Int          @id @default(autoincrement())
+  nome       String
+  preco      Decimal      @db.Decimal(10, 2)
+  ativo      Boolean      @default(true)
+  estoque    estoque[]
+  itempedido itempedido[]
+}
+
+model unidade {
+  id      Int       @id @default(autoincrement())
+  nome    String
+  cidade  String
+  ativa   Boolean   @default(true)
+  estoque estoque[]
+  pedido  pedido[]
+}
+
+model usuario {
   id        Int      @id @default(autoincrement())
-  pedidoId  Int      @unique
-  metodo    String
-  status    String   @default("APROVADO")
-  valor     Decimal  @db.Decimal(10, 2)
+  nome      String
+  email     String   @unique(map: "Usuario_email_key")
+  senhaHash String
+  role      String   @default("CLIENTE")
   criadoEm  DateTime @default(now())
-  pedido    Pedido   @relation(fields: [pedidoId], references: [id])
+  pedido    pedido[]
+}
+
+enum pedido_canal {
+  APP
+  TOTEM
+  BALCAO
+  PICKUP
+  WEB
 }
