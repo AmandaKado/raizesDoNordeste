@@ -1,19 +1,21 @@
-"ProdutoInput": {
-  "type": "object",
-  "required": ["nome", "preco"],
-  "properties": {
-    "nome": {
-      "type": "string",
-      "example": "Cuscuz Recheado com Carne de Sol"
-    },
-    "preco": {
-      "type": "number",
-      "format": "float",
-      "example": 24.9
-    },
-    "ativo": {
-      "type": "boolean",
-      "example": true
+{
+  "ProdutoInput": {
+    "type": "object",
+    "required": ["nome", "preco"],
+    "properties": {
+      "nome": {
+        "type": "string",
+        "example": "Cuscuz Recheado com Carne de Sol"
+      },
+      "preco": {
+        "type": "number",
+        "format": "float",
+        "example": 24.9
+      },
+      "ativo": {
+        "type": "boolean",
+        "example": true
+      }
     }
   }
 }
