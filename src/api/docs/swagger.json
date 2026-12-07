@@ -49,21 +49,21 @@
         "properties": {
           "nome": {
             "type": "string",
-            "example": "Maria Clara"
+            "example": "Amanda Kado"
           },
           "email": {
             "type": "string",
             "format": "email",
-            "example": "maria@raizesdonordeste.com.br"
+            "example": "amandakado.ak@gmail.com"
           },
           "senha": {
             "type": "string",
             "format": "password",
-            "example": "SenhaForte123"
+            "example": "Senha123"
           },
           "role": {
             "type": "string",
-            "example": "CLIENTE"
+            "example": "ADMIN"
           }
         }
       },
@@ -74,12 +74,12 @@
           "email": {
             "type": "string",
             "format": "email",
-            "example": "maria@raizesdonordeste.com.br"
+            "example": "amandakado.ak@gmail.com"
           },
           "senha": {
             "type": "string",
             "format": "password",
-            "example": "SenhaForte123"
+            "example": "Senha123"
           }
         }
       },
@@ -99,15 +99,15 @@
               },
               "nome": {
                 "type": "string",
-                "example": "Maria Clara"
+                "example": "Amanda Kado"
               },
               "email": {
                 "type": "string",
-                "example": "maria@raizesdonordeste.com.br"
+                "example": "amandakado.ak@gmail.com"
               },
               "role": {
                 "type": "string",
-                "example": "CLIENTE"
+                "example": "ADMIN"
               }
             }
           }
