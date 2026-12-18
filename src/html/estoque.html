@@ -85,6 +85,164 @@
     </main>
   </div>
 
+  <div class="modais">
+    <!-- 1. Modal: Filtro de Estoque -->
+    <section id="stockFilterModal" class="modal" aria-hidden="true">
+      <div id="stockFilterCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>FILTRO DE ESTOQUE</h2>
+          <button type="button" id="closeStockFilterBtn" aria-label="Fechar filtro">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+    
+        <div class="divisoriaModalAmarela"></div>
+    
+        <form id="stockFilterForm">
+          <div class="filterGroup">
+            <label for="filterProductNameList">Nome do Produto</label>
+            <ul id="filterProductNameList" class="filterSelectList" role="listbox" aria-label="Nome do Produto">
+              <li role="option" aria-selected="true" data-value="Polenta">Polenta</li>
+              <li role="option" aria-selected="false" data-value="Batata Frita">Batata Frita</li>
+              <li role="option" aria-selected="false" data-value="X-Tradicional">X-Tradicional</li>
+              <li role="option" aria-selected="false" data-value="X-Bacon">X-Bacon</li>
+            </ul>
+          </div>
+    
+          <div class="filterGroup">
+            <label for="filterProductIdList">ID do Produto</label>
+            <ul id="filterProductIdList" class="filterSelectList" role="listbox" aria-label="ID do Produto">
+              <li role="option" aria-selected="true" data-value="0">0</li>
+              <li role="option" aria-selected="false" data-value="1">1</li>
+              <li role="option" aria-selected="false" data-value="2">2</li>
+              <li role="option" aria-selected="false" data-value="3">3</li>
+            </ul>
+          </div>
+    
+          <div class="filterGroup">
+            <label for="filterProductTypeList">Tipo de Produto</label>
+            <ul id="filterProductTypeList" class="filterSelectList" role="listbox" aria-label="Tipo de Produto">
+              <li role="option" aria-selected="true" data-value="Lanche">Lanche</li>
+              <li role="option" aria-selected="false" data-value="Petisco">Petisco</li>
+              <li role="option" aria-selected="false" data-value="Bebida">Bebida</li>
+            </ul>
+          </div>
+    
+          <button type="submit" id="applyStockFilterBtn">APLICAR FILTRO</button>
+        </form>
+      </div>
+    </section>
+    
+    <!-- 2. Modal: Editar Produto -->
+    <section id="editProductModal" class="modal" aria-hidden="true">
+      <div id="editProductCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>EDITAR PRODUTO</h2>
+          <button type="button" id="closeEditProductBtn" aria-label="Fechar edição">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+    
+        <div class="divisoriaModalAmarela"></div>
+    
+        <form id="editProductForm" data-product-id="">
+          <div class="inputGroup">
+            <label for="editProductNameInput">Nome do Produto</label>
+            <input type="text" id="editProductNameInput" name="nome" value="Polenta" />
+          </div>
+    
+          <div class="inputGroup">
+            <label for="editProductQtyInput">Quantidade (Porção/Unidade)</label>
+            <div class="inputWithCalc">
+              <input type="number" id="editProductQtyInput" name="quantidade" min="0" value="100" />
+              <button type="button" id="openQtyCalculatorBtn" class="calcTriggerBtn" data-target="editProductQtyInput" aria-label="Abrir calculadora de quantidade">
+                <img src="../../assets/calculadora/calculator.svg" alt="Calculadora" />
+              </button>
+            </div>
+          </div>
+    
+          <div class="inputGroup">
+            <label for="editProductPriceInput">Preço</label>
+            <div class="inputWithCalc">
+              <span class="inputPrefix">R$</span>
+              <input type="number" id="editProductPriceInput" name="preco" min="0" step="0.01" value="10" />
+              <button type="button" id="openPriceCalculatorBtn" class="calcTriggerBtn" data-target="editProductPriceInput" aria-label="Abrir calculadora de preço">
+                <img src="../../assets/calculadora/calculator.svg" alt="Calculadora" />
+              </button>
+            </div>
+          </div>
+    
+          <button type="submit" id="saveProductEditBtn">EDITAR PEDIDO</button>
+        </form>
+      </div>
+    </section>
+    
+    <!-- 3. Modal: Calculadora -->
+    <section id="stockCalculatorModal" class="modal" aria-hidden="true">
+      <div id="stockCalculatorCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>CALCULADORA</h2>
+          <button type="button" id="closeCalculatorBtn" aria-label="Fechar calculadora">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+    
+        <div class="divisoriaModalAmarela"></div>
+    
+        <div id="calcDisplayBox" aria-live="polite">
+          <span id="calcHistory">200</span>
+          <span id="calcOperator">+</span>
+          <strong id="calcDisplayValue">20</strong>
+        </div>
+    
+        <div id="calcKeypad" role="group" aria-label="Teclado da calculadora">
+          <button type="button" class="calcBtn" data-action="percent">
+            <img src="../../assets/calculadora/percentage.svg" alt="Porcentagem" />
+          </button>
+          <button type="button" class="calcBtn" data-action="clear-entry">CE</button>
+          <button type="button" class="calcBtn" data-action="clear">C</button>
+          <button type="button" class="calcBtn" data-action="backspace" aria-label="Apagar último dígito">
+            <img src="../../assets/calculadora/backspace.svg" alt="Apagar" />
+          </button>
+    
+          <button type="button" class="calcBtn" data-value="7">7</button>
+          <button type="button" class="calcBtn" data-value="8">8</button>
+          <button type="button" class="calcBtn" data-value="9">9</button>
+          <button type="button" class="calcBtn" data-operator="/" aria-label="Dividir">
+            <img src="../../assets/calculadora/division.svg" alt="Divisão" />
+          </button>
+    
+          <button type="button" class="calcBtn" data-value="4">4</button>
+          <button type="button" class="calcBtn" data-value="5">5</button>
+          <button type="button" class="calcBtn" data-value="6">6</button>
+          <button type="button" class="calcBtn" data-operator="*" aria-label="Multiplicar">
+            <img src="../../assets/calculadora/multiplication.svg" alt="Multiplicação" />
+          </button>
+    
+          <button type="button" class="calcBtn" data-value="1">1</button>
+          <button type="button" class="calcBtn" data-value="2">2</button>
+          <button type="button" class="calcBtn" data-value="3">3</button>
+          <button type="button" class="calcBtn" data-operator="-" aria-label="Subtrair">
+            <img src="../../assets/calculadora/minus.svg" alt="Subtração" />
+          </button>
+    
+          <button type="button" class="calcBtn" data-action="negate" aria-label="Trocar sinal">
+            <img src="../../assets/calculadora/minus-plus.svg" alt="Trocar sinal" />
+          </button>
+          <button type="button" class="calcBtn" data-value="0">0</button>
+          <button type="button" class="calcBtn" data-value=",">,</button>
+          <button type="button" class="calcBtn" data-operator="+" aria-label="Somar">
+            <img src="../../assets/calculadora/plus.svg" alt="Soma" />
+          </button>
+    
+          <button type="button" id="calcEqualsBtn" class="calcEqualsBtn" data-action="equals" aria-label="Calcular resultado">
+            <img src="../../assets/calculadora/equal.svg" alt="Igual" />
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <script src="../src/js/estoque.js"></script>
 </body>
 
