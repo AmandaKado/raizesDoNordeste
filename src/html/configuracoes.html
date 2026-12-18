@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="shortcut icon" href="../../assets/icons/favicon.svg" type="image/x-icon" />
+    <link rel="stylesheet" href="../src/css/global.css" />
+    <link rel="stylesheet" href="../src/css/configuracoes.css" />
+    <title>Configurações Gerais - Raízes do Nordeste</title>
+  </head>
+  <body>
+    <div id="configLayout">
+      <aside id="sidebarMenu">
+        <div id="sidebarLogo">
+          <img src="../../assets/images/logo.jpg" alt="Logo Raízes do Nordeste" />
+        </div>
+
+        <nav aria-label="Menu de configurações">
+          <ul id="sidebarNavList">
+            <li>
+              <a href="configuracoes.html" class="navItem active">
+                <img src="../../assets/icons/settings.svg" alt="Ícone configurações" />
+                <span>CONFIGURAÇÕES GERAIS</span>
+              </a>
+            </li>
+            <li>
+              <a href="pagamento.html" class="navItem">
+                <img src="../../assets/icons/payment.svg" alt="Ícone pagamento" />
+                <span>PAGAMENTO</span>
+              </a>
+            </li>
+            <li>
+              <a href="estoque.html" class="navItem">
+                <img src="../../assets/icons/stock.svg" alt="Ícone controle de estoque" />
+                <span>CONTROLE DE ESTOQUE</span>
+              </a>
+            </li>
+            <li>
+              <a href="clientes.html" class="navItem">
+                <img src="../../assets/icons/userAccount.svg" alt="Ícone clientes" />
+                <span>CLIENTES</span>
+              </a>
+            </li>
+            <li>
+              <a href="usuarios.html" class="navItem">
+                <img src="../../assets/icons/users.svg" alt="Ícone usuários" />
+                <span>USUÁRIOS</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main id="configContent">
+        <header id="configHeader">
+          <h1>Configurações Gerais</h1>
+          <a href="../index.html" id="backToHomeBtn" aria-label="Voltar para o cardápio">
+            <img src="../../assets/icons/arrowLeft.svg" alt="Voltar" />
+          </a>
+        </header>
+
+        <form id="configForm">
+          <section class="configSection">
+            <h2>Dados de Acesso</h2>
+
+            <div class="inputGroup">
+              <label for="userNameInput">Nome de Usuário</label>
+              <input
+                type="text"
+                id="userNameInput"
+                name="nome"
+                placeholder="Nome escolhido aqui"
+              />
+            </div>
+
+            <div class="inputGroup">
+              <label for="userEmailInput">E-mail de Acesso</label>
+              <input
+                type="email"
+                id="userEmailInput"
+                name="email"
+                placeholder="Nome escolhido aqui"
+              />
+            </div>
+
+            <div class="inputGroup">
+              <label for="userPasswordInput">Alterar Senha</label>
+              <input
+                type="password"
+                id="userPasswordInput"
+                name="senha"
+                placeholder="************"
+              />
+            </div>
+          </section>
+
+          <section class="configSection">
+            <h2>Seu Endereço</h2>
+
+            <div class="addressGrid">
+              <div class="inputGroup">
+                <label for="cepInput">CEP</label>
+                <input
+                  type="text"
+                  id="cepInput"
+                  name="cep"
+                  placeholder="88220000"
+                />
+              </div>
+
+              <div class="inputGroup">
+                <label for="streetInput">Rua</label>
+                <input
+                  type="text"
+                  id="streetInput"
+                  name="rua"
+                  placeholder="121"
+                />
+              </div>
+
+              <div class="inputGroup">
+                <label for="stateInput">Estado</label>
+                <input
+                  type="text"
+                  id="stateInput"
+                  name="estado"
+                  placeholder="Santa Catarina"
+                />
+              </div>
+
+              <div class="inputGroup">
+                <label for="numberInput">Número</label>
+                <input
+                  type="text"
+                  id="numberInput"
+                  name="numero"
+                  placeholder="123"
+                />
+              </div>
+
+              <div class="inputGroup">
+                <label for="cityInput">Cidade</label>
+                <input
+                  type="text"
+                  id="cityInput"
+                  name="cidade"
+                  placeholder="Itapema"
+                />
+              </div>
+
+              <div class="inputGroup">
+                <label for="complementInput">Complemento</label>
+                <input
+                  type="text"
+                  id="complementInput"
+                  name="complemento"
+                  placeholder="Opcional..."
+                />
+              </div>
+            </div>
+          </section>
+
+          <button type="submit" id="updateDataBtn">ATUALIZAR DADOS</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="../src/js/configuracoes.js"></script>
+  </body>
+</html>
