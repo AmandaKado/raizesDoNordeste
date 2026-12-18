@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="shortcut icon" href="../../assets/icons/favicon.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="../src/css/global.css" />
+  <link rel="stylesheet" href="../src/css/configuracoes.css" />
+  <title>Gerenciamento de Usuários - Raízes do Nordeste</title>
+</head>
+
+<body>
+  <div id="configLayout">
+    <aside id="sidebarMenu">
+      <div id="sidebarLogo">
+        <img src="../../assets/images/logo.jpg" alt="Logo Raízes do Nordeste" />
+      </div>
+
+      <nav aria-label="Menu de configurações">
+        <ul id="sidebarNavList">
+          <li>
+            <a href="configuracoes.html" class="navItem">
+              <img src="../../assets/icons/settings.svg" alt="Ícone configurações" />
+              <span>CONFIGURAÇÕES GERAIS</span>
+            </a>
+          </li>
+          <li>
+            <a href="pagamento.html" class="navItem">
+              <img src="../../assets/icons/registerPayment.svg" alt="Ícone pagamento" />
+              <span>PAGAMENTO</span>
+            </a>
+          </li>
+          <li>
+            <a href="estoque.html" class="navItem">
+              <img src="../../assets/icons/stock.svg" alt="Ícone controle de estoque" />
+              <span>CONTROLE DE ESTOQUE</span>
+            </a>
+          </li>
+          <li>
+            <a href="clientes.html" class="navItem">
+              <img src="../../assets/icons/userConfig.svg" alt="Ícone clientes" />
+              <span>CLIENTES</span>
+            </a>
+          </li>
+          <li>
+            <a href="usuarios.html" class="navItem active">
+              <img src="../../assets/icons/userAccount.svg" alt="Ícone usuários" />
+              <span>USUÁRIOS</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="configContent">
+      <header id="configHeader">
+        <h1>Gerenciamento de Usuários</h1>
+        <div id="usersHeaderActions">
+          <button type="button" id="addUserBtn" aria-label="Adicionar usuário">
+            <img src="../../assets/icons/addUser.svg" alt="Adicionar usuário" />
+          </button>
+          <a href="configuracoes.html" id="backToSettingsBtn" aria-label="Voltar">
+            <img src="../../assets/icons/arrowLeft.svg" alt="Voltar" />
+          </a>
+        </div>
+      </header>
+
+      <section id="usersToolbar" aria-label="Busca e filtro de usuários">
+        <div id="usersSearchBox">
+          <img src="../../assets/icons/search.svg" alt="Ícone pesquisar" />
+          <label for="usersSearchInput" class="srOnly">Buscar usuário por função, nome, e-mail ou telefone</label>
+          <input type="search" id="usersSearchInput" name="buscaUsuario" placeholder="Função - Nome de Usuário - E-mail - Telefone" />
+        </div>
+
+        <button type="button" id="openUsersFilterBtn" aria-label="Filtrar usuários">
+          <img src="../../assets/icons/filter.svg" alt="Ícone filtrar" />
+        </button>
+      </section>
+
+      <section id="usersListSection" aria-label="Lista de usuários">
+        <ul id="usersList"></ul>
+        <p id="emptyUsersMsg" class="emptyListMsg" hidden>Nenhum usuário encontrado.</p>
+      </section>
+
+      <nav id="usersPagination" aria-label="Paginação de usuários" data-current-page="1" data-total-pages="1" data-page-size="8" aria-busy="true" hidden></nav>
+    </main>
+  </div>
+
+  <div id="modais">
+    <!-- Modal: Editar Dados do Usuário -->
+    <section id="editUserModal" class="modal" aria-hidden="true">
+      <div id="editUserCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>EDITAR DADOS</h2>
+          <button type="button" id="closeEditUserBtn" aria-label="Fechar edição de usuário">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+
+        <div class="divisoriaModalAmarela"></div>
+
+        <form id="editUserForm" data-user-id="">
+          <div class="filterGroup" data-field="funcao">
+            <label for="editUserRoleList">Função</label>
+            <input type="hidden" id="editUserRoleInput" name="funcao" value="" />
+            <ul id="editUserRoleList" class="filterSelectList" role="listbox" aria-label="Função">
+              <li role="option" aria-selected="true" data-value="Administrador">Administrador</li>
+              <li role="option" aria-selected="false" data-value="Funcionário">Funcionário</li>
+              <li role="option" aria-selected="false" data-value="Convidado">Convidado</li>
+            </ul>
+          </div>
+
+          <div class="inputGroup">
+            <label for="editUserNameInput">Nome do Usuário</label>
+            <input type="text" id="editUserNameInput" name="nome" placeholder="Usuário 1" />
+          </div>
+
+          <div class="inputGroup">
+            <label for="editUserEmailInput">E-mail do Cliente</label>
+            <input type="email" id="editUserEmailInput" name="email" placeholder="email@email.com" />
+          </div>
+
+          <div class="inputGroup">
+            <label for="editUserPhoneInput">Número de Telefone</label>
+            <input type="tel" id="editUserPhoneInput" name="telefone" placeholder="+55 47 1111-1111" />
+          </div>
+
+          <div class="modalActionsStack">
+            <button type="submit" id="saveUserEditBtn">EDITAR USUÁRIO</button>
+            <button type="button" id="deleteUserBtn">EXCLUIR</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Modal: Filtro de Usuários (dinâmico via banco de dados) -->
+    <section id="usersFilterModal" class="modal" aria-hidden="true">
+      <div id="usersFilterCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>FILTRO USUÁRIOS</h2>
+          <button type="button" id="closeUsersFilterBtn" aria-label="Fechar filtro de usuários">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+
+        <div class="divisoriaModalAmarela"></div>
+
+        <form id="usersFilterForm" data-loaded="false">
+          <div class="filterGroup" data-filter-field="funcao">
+            <label for="filterUserRoleList">Função</label>
+            <ul id="filterUserRoleList" class="filterSelectList" role="listbox" aria-label="Função" aria-busy="true"></ul>
+            <p id="filterUserRoleEmpty" class="filterEmptyMsg" hidden>Nenhuma função disponível.</p>
+          </div>
+
+          <div class="filterGroup" data-filter-field="nome">
+            <label for="filterUserNameList">Nome Usuário</label>
+            <ul id="filterUserNameList" class="filterSelectList" role="listbox" aria-label="Nome Usuário" aria-busy="true"></ul>
+            <p id="filterUserNameEmpty" class="filterEmptyMsg" hidden>Nenhum nome disponível.</p>
+          </div>
+
+          <div class="filterGroup" data-filter-field="email">
+            <label for="filterUserEmailList">Email</label>
+            <ul id="filterUserEmailList" class="filterSelectList" role="listbox" aria-label="Email" aria-busy="true"></ul>
+            <p id="filterUserEmailEmpty" class="filterEmptyMsg" hidden>Nenhum e-mail disponível.</p>
+          </div>
+
+          <div class="filterGroup" data-filter-field="telefone">
+            <label for="filterUserPhoneList">Telefone</label>
+            <ul id="filterUserPhoneList" class="filterSelectList" role="listbox" aria-label="Telefone" aria-busy="true"></ul>
+            <p id="filterUserPhoneEmpty" class="filterEmptyMsg" hidden>Nenhum telefone disponível.</p>
+          </div>
+
+          <div class="filterActions">
+            <button type="button" id="clearUsersFilterBtn">LIMPAR</button>
+            <button type="submit" id="applyUsersFilterBtn">APLICAR FILTRO</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Modal: Adicionar Usuário -->
+    <section id="addUserModal" class="modal" aria-hidden="true">
+      <div id="addUserCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>ADICIONAR USUÁRIO</h2>
+          <button type="button" id="closeAddUserBtn" aria-label="Fechar cadastro de usuário">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+    
+        <div class="divisoriaModalAmarela"></div>
+    
+        <form id="addUserForm">
+          <div class="filterGroup" data-field="funcao">
+            <label for="addUserRoleList">Função</label>
+            <input type="hidden" id="addUserRoleInput" name="funcao" value="Funcionário" />
+            <ul id="addUserRoleList" class="filterSelectList" role="listbox" aria-label="Função">
+              <li role="option" aria-selected="false" data-value="Administrador">Administrador</li>
+              <li role="option" aria-selected="true" data-value="Funcionário">Funcionário</li>
+              <li role="option" aria-selected="false" data-value="Convidado">Convidado</li>
+            </ul>
+          </div>
+    
+          <div class="inputGroup">
+            <label for="addUserNameInput">Nome do Usuário</label>
+            <input type="text" id="addUserNameInput" name="nome" placeholder="Digite o nome" required />
+          </div>
+    
+          <div class="inputGroup">
+            <label for="addUserEmailInput">E-mail de Acesso</label>
+            <input type="email" id="addUserEmailInput" name="email" placeholder="usuario@email.com" required />
+          </div>
+    
+          <div class="inputGroup">
+            <label for="addUserPhoneInput">Número de Telefone</label>
+            <input type="tel" id="addUserPhoneInput" name="telefone" placeholder="+55 47 0000-0000" />
+          </div>
+    
+          <div class="inputGroup">
+            <label for="addUserPasswordInput">Senha</label>
+            <div class="inputWithCalc">
+              <input type="password" id="addUserPasswordInput" name="senha" placeholder="Digite a senha" required />
+              <button type="button" id="toggleAddUserPasswordBtn" aria-label="Mostrar senha">
+                <img src="../../assets/icons/visible.svg" alt="Mostrar senha" />
+                <img src="../../assets/icons/invisible.svg" alt="Ocultar senha" />
+              </button>
+            </div>
+          </div>
+    
+          <div class="modalActionsStack">
+            <button type="submit" id="saveNewUserBtn">ADICIONAR USUÁRIO</button>
+            <button type="button" id="cancelAddUserBtn">CANCELAR</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="../src/js/usuarios.js"></script>
+</body>
+
+</html>
