@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="shortcut icon" href="../../assets/icons/favicon.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="../src/css/global.css" />
+  <link rel="stylesheet" href="../src/css/cupons.css" />
+  <title>Cupons de Desconto - Raízes do Nordeste</title>
+</head>
+
+<body>
+  <main id="couponsPage">
+    <section id="cardLanchonete">
+      <button type="button" id="openStoreModalBtn">
+        <img src="../../assets/images/logo.jpg" alt="Logo da empresa" />
+      </button>
+      <div>
+        <h1>RAÍZES DO NORDESTE</h1>
+        <button type="button" id="storeArrowBtn" aria-label="Ver detalhes da lanchonete">
+          <img src="../../assets/icons/arrowRight.svg" alt="Seta direita" />
+        </button>
+      </div>
+      <h3 id="storeStatus">Aberto</h3>
+      <div>
+        <div>
+          <img src="../../assets/icons/delivery.svg" alt="Ícone entrega" />
+          <p>R$ 4~15</p>
+        </div>
+        <div>
+          <img src="../../assets/icons/time.svg" alt="Ícone tempo entrega" />
+          <p>10~60 min</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="couponsSection" aria-labelledby="couponsTitle">
+      <header id="couponsHeader">
+        <a href="../index.html" id="backFromCouponsBtn" aria-label="Voltar para o cardápio">
+          <img src="../../assets/icons/arrowLeft.svg" alt="Voltar" />
+        </a>
+        <h2 id="couponsTitle">Cupons de desconto</h2>
+      </header>
+
+      <div id="couponsGrid" aria-live="polite"></div>
+      <p id="emptyCouponsMsg" class="emptyListMsg" hidden>Nenhum cupom disponível no momento.</p>
+
+      <div id="couponsActions">
+        <button type="button" id="openCreateCouponBtn" class="couponActionCard addCouponCard">
+          <img src="../../assets/icons/addMore.svg" alt="" aria-hidden="true" />
+          <span>ADICIONAR CUPOM</span>
+        </button>
+
+        <button type="button" id="toggleDeleteCouponModeBtn" class="couponActionCard deleteCouponCard">
+          <img src="../../assets/icons/trash.svg" alt="" aria-hidden="true" />
+          <span>EXCLUIR CUPOM</span>
+        </button>
+      </div>
+
+      <div class="divisoria"></div>
+    </section>
+  </main>
+
+  <footer>
+    <h2>© Plataforma Desenvolvida por Amanda Mayumi Kado - RU 5069371</h2>
+  </footer>
+
+  <section id="modalSacola" class="modal" aria-hidden="true">
+    <img src="../../assets/icons/basket.svg" alt="Ícone cesta" />
+    <div>
+      <h2><span id="quantidadeItens"></span> Item - Ver Sacola</h2>
+      <h3>R$ <span id="totalSacola"></span></h3>
+    </div>
+    <button type="button" id="openBagBtn">
+      <img src="../../assets/icons/arrowRight.svg" alt="Ícone seta para Direita" />
+    </button>
+  </section>
+
+  <div id="modais">
+    <!-- Modal: Criar Cupom -->
+    <section id="createCouponModal" class="modal" aria-hidden="true">
+      <div id="createCouponCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>CRIAR CUPOM</h2>
+          <button type="button" id="closeCreateCouponBtn" aria-label="Fechar criação de cupom">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+
+        <div class="divisoriaModalAmarela"></div>
+
+        <form id="createCouponForm">
+          <div class="inputGroup">
+            <label for="couponNameInput">Nome do Cupom</label>
+            <input type="text" id="couponNameInput" name="codigo" placeholder="Ex.: PRIMEIRO10" required />
+          </div>
+
+          <div class="inputGroup">
+            <label for="couponDiscountInput">Desconto</label>
+            <input type="number" id="couponDiscountInput" name="desconto" min="1" max="100" placeholder="Ex.: 10" required />
+          </div>
+
+          <fieldset id="couponValidityFieldset" class="inputGroup">
+            <legend>Válido até?</legend>
+            <div class="validityInputs">
+              <input type="text" id="couponDayInput" name="dia" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Dia de validade" required />
+              <input type="text" id="couponMonthInput" name="mes" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Mês de validade" required />
+              <input type="text" id="couponYearInput" name="ano" inputmode="numeric" maxlength="4" placeholder="AAAA" aria-label="Ano de validade" required />
+            </div>
+          </fieldset>
+
+          <button type="submit" id="submitCouponBtn">CONTINUAR</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="../src/js/cupons.js"></script>
+</body>
+
+</html>
