@@ -87,6 +87,7 @@
 
   <div class="modais">
     <!-- 1. Modal: Filtro de Estoque -->
+    <!-- 1. Modal: Filtro de Estoque (dinâmico via banco de dados) -->
     <section id="stockFilterModal" class="modal" aria-hidden="true">
       <div id="stockFilterCard" class="modalCard">
         <div class="modalHeader">
@@ -98,37 +99,29 @@
     
         <div class="divisoriaModalAmarela"></div>
     
-        <form id="stockFilterForm">
-          <div class="filterGroup">
+        <form id="stockFilterForm" data-loaded="false">
+          <div class="filterGroup" data-filter-field="nome">
             <label for="filterProductNameList">Nome do Produto</label>
-            <ul id="filterProductNameList" class="filterSelectList" role="listbox" aria-label="Nome do Produto">
-              <li role="option" aria-selected="true" data-value="Polenta">Polenta</li>
-              <li role="option" aria-selected="false" data-value="Batata Frita">Batata Frita</li>
-              <li role="option" aria-selected="false" data-value="X-Tradicional">X-Tradicional</li>
-              <li role="option" aria-selected="false" data-value="X-Bacon">X-Bacon</li>
-            </ul>
+            <ul id="filterProductNameList" class="filterSelectList" role="listbox" aria-label="Nome do Produto" aria-busy="true"></ul>
+            <p id="filterProductNameEmpty" class="filterEmptyMsg" hidden>Nenhum produto disponível.</p>
           </div>
     
-          <div class="filterGroup">
+          <div class="filterGroup" data-filter-field="id">
             <label for="filterProductIdList">ID do Produto</label>
-            <ul id="filterProductIdList" class="filterSelectList" role="listbox" aria-label="ID do Produto">
-              <li role="option" aria-selected="true" data-value="0">0</li>
-              <li role="option" aria-selected="false" data-value="1">1</li>
-              <li role="option" aria-selected="false" data-value="2">2</li>
-              <li role="option" aria-selected="false" data-value="3">3</li>
-            </ul>
+            <ul id="filterProductIdList" class="filterSelectList" role="listbox" aria-label="ID do Produto" aria-busy="true"></ul>
+            <p id="filterProductIdEmpty" class="filterEmptyMsg" hidden>Nenhum ID disponível.</p>
           </div>
     
-          <div class="filterGroup">
+          <div class="filterGroup" data-filter-field="tipo">
             <label for="filterProductTypeList">Tipo de Produto</label>
-            <ul id="filterProductTypeList" class="filterSelectList" role="listbox" aria-label="Tipo de Produto">
-              <li role="option" aria-selected="true" data-value="Lanche">Lanche</li>
-              <li role="option" aria-selected="false" data-value="Petisco">Petisco</li>
-              <li role="option" aria-selected="false" data-value="Bebida">Bebida</li>
-            </ul>
+            <ul id="filterProductTypeList" class="filterSelectList" role="listbox" aria-label="Tipo de Produto" aria-busy="true"></ul>
+            <p id="filterProductTypeEmpty" class="filterEmptyMsg" hidden>Nenhum tipo disponível.</p>
           </div>
     
-          <button type="submit" id="applyStockFilterBtn">APLICAR FILTRO</button>
+          <div class="filterActions">
+            <button type="button" id="clearStockFilterBtn">LIMPAR</button>
+            <button type="submit" id="applyStockFilterBtn">APLICAR FILTRO</button>
+          </div>
         </form>
       </div>
     </section>
