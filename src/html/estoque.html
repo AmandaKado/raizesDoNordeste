@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="shortcut icon" href="../../assets/icons/favicon.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="../src/css/global.css" />
+  <link rel="stylesheet" href="../src/css/configuracoes.css" />
+  <title>Controle de Estoque - Raízes do Nordeste</title>
+</head>
+
+<body>
+  <div id="configLayout">
+    <aside id="sidebarMenu">
+      <div id="sidebarLogo">
+        <img src="../../assets/images/logo.jpg" alt="Logo Raízes do Nordeste" />
+      </div>
+
+      <nav aria-label="Menu de configurações">
+        <ul id="sidebarNavList">
+          <li>
+            <a href="configuracoes.html" class="navItem">
+              <img src="../../assets/icons/settings.svg" alt="Ícone configurações" />
+              <span>CONFIGURAÇÕES GERAIS</span>
+            </a>
+          </li>
+          <li>
+            <a href="pagamento.html" class="navItem">
+              <img src="../../assets/icons/registerPayment.svg" alt="Ícone pagamento" />
+              <span>PAGAMENTO</span>
+            </a>
+          </li>
+          <li>
+            <a href="estoque.html" class="navItem active">
+              <img src="../../assets/icons/stock.svg" alt="Ícone controle de estoque" />
+              <span>CONTROLE DE ESTOQUE</span>
+            </a>
+          </li>
+          <li>
+            <a href="clientes.html" class="navItem">
+              <img src="../../assets/icons/userConfig.svg" alt="Ícone clientes" />
+              <span>CLIENTES</span>
+            </a>
+          </li>
+          <li>
+            <a href="usuarios.html" class="navItem">
+              <img src="../../assets/icons/userAccount.svg" alt="Ícone usuários" />
+              <span>USUÁRIOS</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="configContent">
+      <header id="configHeader">
+        <h1>Controle de Estoque</h1>
+        <a href="configuracoes.html" id="backToSettingsBtn" aria-label="Voltar">
+          <img src="../../assets/icons/arrowLeft.svg" alt="Voltar" />
+        </a>
+      </header>
+
+      <section id="stockToolbar" aria-label="Busca e ordenação de produtos">
+        <div id="stockSearchBox">
+          <img src="../../assets/icons/search.svg" alt="Ícone pesquisar" />
+          <label for="stockSearchInput" class="srOnly">Buscar produto por nome ou ID</label>
+          <input type="search" id="stockSearchInput" name="buscaProduto" placeholder="Nome do Produto - ID" />
+        </div>
+
+        <button type="button" id="stockSortBtn" aria-label="Ordenar produtos">
+          <img src="../../assets/icons/filter.svg" alt="Ícone ordenar" />
+        </button>
+      </section>
+
+      <section id="stockListSection" aria-label="Lista de produtos em estoque">
+        <ul id="stockList"></ul>
+      </section>
+
+      <nav id="stockPagination" aria-label="Paginação do estoque">
+        <button type="button" class="pageBtn active" data-page="1">1</button>
+        <button type="button" class="pageBtn" data-page="2">2</button>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../src/js/estoque.js"></script>
+</body>
+
+</html>
