@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="shortcut icon" href="../../assets/icons/favicon.svg" type="image/x-icon" />
+  <link rel="stylesheet" href="../src/css/global.css" />
+  <link rel="stylesheet" href="../src/css/configuracoes.css" />
+  <title>Clientes - Raízes do Nordeste</title>
+</head>
+
+<body>
+  <div id="configLayout">
+    <aside id="sidebarMenu">
+      <div id="sidebarLogo">
+        <img src="../../assets/images/logo.jpg" alt="Logo Raízes do Nordeste" />
+      </div>
+
+      <nav aria-label="Menu de configurações">
+        <ul id="sidebarNavList">
+          <li>
+            <a href="configuracoes.html" class="navItem">
+              <img src="../../assets/icons/settings.svg" alt="Ícone configurações" />
+              <span>CONFIGURAÇÕES GERAIS</span>
+            </a>
+          </li>
+          <li>
+            <a href="pagamento.html" class="navItem">
+              <img src="../../assets/icons/registerPayment.svg" alt="Ícone pagamento" />
+              <span>PAGAMENTO</span>
+            </a>
+          </li>
+          <li>
+            <a href="estoque.html" class="navItem">
+              <img src="../../assets/icons/stock.svg" alt="Ícone controle de estoque" />
+              <span>CONTROLE DE ESTOQUE</span>
+            </a>
+          </li>
+          <li>
+            <a href="clientes.html" class="navItem active">
+              <img src="../../assets/icons/userConfig.svg" alt="Ícone clientes" />
+              <span>CLIENTES</span>
+            </a>
+          </li>
+          <li>
+            <a href="usuarios.html" class="navItem">
+              <img src="../../assets/icons/userAccount.svg" alt="Ícone usuários" />
+              <span>USUÁRIOS</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="configContent">
+      <header id="configHeader">
+        <h1>Clientes</h1>
+        <div id="clientsHeaderActions">
+          <button type="button" id="addClientBtn" aria-label="Adicionar cliente">
+            <img src="../../assets/icons/userAdd.svg" alt="Adicionar cliente" />
+          </button>
+          <a href="configuracoes.html" id="backToSettingsBtn" aria-label="Voltar">
+            <img src="../../assets/icons/arrowLeft.svg" alt="Voltar" />
+          </a>
+        </div>
+      </header>
+
+      <section id="clientsToolbar" aria-label="Busca e filtro de clientes">
+        <div id="clientsSearchBox">
+          <img src="../../assets/icons/search.svg" alt="Ícone pesquisar" />
+          <label for="clientsSearchInput" class="srOnly">Buscar cliente por nome, e-mail, telefone ou fidelidade</label>
+          <input type="search" id="clientsSearchInput" name="buscaCliente" placeholder="Nome do Cliente - E-mail - Telefone - Fidelidade" />
+        </div>
+
+        <button type="button" id="openClientsFilterBtn" aria-label="Filtrar clientes">
+          <img src="../../assets/icons/filter.svg" alt="Ícone filtrar" />
+        </button>
+      </section>
+
+      <section id="clientsListSection" aria-label="Lista de clientes">
+        <ul id="clientsList"></ul>
+        <p id="emptyClientsMsg" class="emptyListMsg" hidden>Nenhum cliente encontrado.</p>
+      </section>
+
+      <nav id="clientsPagination" aria-label="Paginação de clientes">
+        <button type="button" class="pageBtn active" data-page="1">1</button>
+        <button type="button" class="pageBtn" data-page="2">2</button>
+      </nav>
+    </main>
+  </div>
+
+  <div id="modais">
+    <!-- Modal: Editar Dados do Cliente -->
+    <section id="editClientModal" class="modal" aria-hidden="true">
+      <div id="editClientCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>EDITAR DADOS</h2>
+          <button type="button" id="closeEditClientBtn" aria-label="Fechar edição de cliente">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+
+        <div class="divisoriaModalAmarela"></div>
+
+        <form id="editClientForm" data-client-id="">
+          <div class="inputGroup">
+            <label for="editClientNameInput">Nome do Cliente</label>
+            <input type="text" id="editClientNameInput" name="nome" placeholder="Cliente 1" />
+          </div>
+
+          <div class="inputGroup">
+            <label for="editClientEmailInput">E-mail do Cliente</label>
+            <input type="email" id="editClientEmailInput" name="email" placeholder="email@email.com" />
+          </div>
+
+          <div class="inputGroup">
+            <label for="editClientPhoneInput">Número de Telefone</label>
+            <input type="tel" id="editClientPhoneInput" name="telefone" placeholder="+55 47 1111-1111" />
+          </div>
+
+          <div class="inputGroup">
+            <label for="editClientLoyaltyInput">Pontos de Fidelidade</label>
+            <div class="inputWithCalc">
+              <input type="number" id="editClientLoyaltyInput" name="fidelidade" min="0" value="10" />
+              <button type="button" id="openLoyaltyCalculatorBtn" class="calcTriggerBtn" data-target="editClientLoyaltyInput" aria-label="Abrir calculadora de pontos de fidelidade">
+                <img src="../../assets/icons/calculator.svg" alt="Calculadora" />
+              </button>
+            </div>
+          </div>
+
+          <div class="modalActionsStack">
+            <button type="submit" id="saveClientEditBtn">EDITAR CLIENTE</button>
+            <button type="button" id="deleteClientBtn">EXCLUIR</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Modal: Filtro de Clientes (dinâmico via banco de dados) -->
+    <section id="clientsFilterModal" class="modal" aria-hidden="true">
+      <div id="clientsFilterCard" class="modalCard">
+        <div class="modalHeader">
+          <h2>FILTRO CLIENTES</h2>
+          <button type="button" id="closeClientsFilterBtn" aria-label="Fechar filtro de clientes">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+
+        <div class="divisoriaModalAmarela"></div>
+
+        <form id="clientsFilterForm" data-loaded="false">
+          <div class="filterGroup" data-filter-field="nome">
+            <label for="filterClientNameList">Nome Usuário</label>
+            <ul id="filterClientNameList" class="filterSelectList" role="listbox" aria-label="Nome Usuário" aria-busy="true"></ul>
+            <p id="filterClientNameEmpty" class="filterEmptyMsg" hidden>Nenhum nome disponível.</p>
+          </div>
+
+          <div class="filterGroup" data-filter-field="email">
+            <label for="filterClientEmailList">Email</label>
+            <ul id="filterClientEmailList" class="filterSelectList" role="listbox" aria-label="Email" aria-busy="true"></ul>
+            <p id="filterClientEmailEmpty" class="filterEmptyMsg" hidden>Nenhum e-mail disponível.</p>
+          </div>
+
+          <div class="filterGroup" data-filter-field="telefone">
+            <label for="filterClientPhoneList">Telefone</label>
+            <ul id="filterClientPhoneList" class="filterSelectList" role="listbox" aria-label="Telefone" aria-busy="true"></ul>
+            <p id="filterClientPhoneEmpty" class="filterEmptyMsg" hidden>Nenhum telefone disponível.</p>
+          </div>
+
+          <div class="filterGroup" data-filter-field="fidelidade">
+            <label for="filterClientLoyaltyList">Pontos de Fidelidade</label>
+            <ul id="filterClientLoyaltyList" class="filterSelectList" role="listbox" aria-label="Pontos de Fidelidade" aria-busy="true"></ul>
+            <p id="filterClientLoyaltyEmpty" class="filterEmptyMsg" hidden>Nenhuma pontuação disponível.</p>
+          </div>
+
+          <div class="filterActions">
+            <button type="button" id="clearClientsFilterBtn">LIMPAR</button>
+            <button type="submit" id="applyClientsFilterBtn">APLICAR FILTRO</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="../src/js/clientes.js"></script>
+</body>
+
+</html>
