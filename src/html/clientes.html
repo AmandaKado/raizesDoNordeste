@@ -59,7 +59,7 @@
         <h1>Clientes</h1>
         <div id="clientsHeaderActions">
           <button type="button" id="addClientBtn" aria-label="Adicionar cliente">
-            <img src="../../assets/icons/userAdd.svg" alt="Adicionar cliente" />
+            <img src="../../assets/icons/addUser.svg" alt="Adicionar cliente" />
           </button>
           <a href="configuracoes.html" id="backToSettingsBtn" aria-label="Voltar">
             <img src="../../assets/icons/arrowLeft.svg" alt="Voltar" />
@@ -84,9 +84,7 @@
         <p id="emptyClientsMsg" class="emptyListMsg" hidden>Nenhum cliente encontrado.</p>
       </section>
 
-      <nav id="clientsPagination" aria-label="Paginação de clientes">
-        <button type="button" class="pageBtn active" data-page="1">1</button>
-        <button type="button" class="pageBtn" data-page="2">2</button>
+      <nav id="clientsPagination" aria-label="Paginação de clientes" data-current-page="1" data-total-pages="1" data-page-size="8" aria-busy="true" hidden>
       </nav>
     </main>
   </div>
@@ -125,7 +123,7 @@
             <div class="inputWithCalc">
               <input type="number" id="editClientLoyaltyInput" name="fidelidade" min="0" value="10" />
               <button type="button" id="openLoyaltyCalculatorBtn" class="calcTriggerBtn" data-target="editClientLoyaltyInput" aria-label="Abrir calculadora de pontos de fidelidade">
-                <img src="../../assets/icons/calculator.svg" alt="Calculadora" />
+                <img src="../../assets/calculadora/calculator.svg" alt="Calculadora" />
               </button>
             </div>
           </div>
