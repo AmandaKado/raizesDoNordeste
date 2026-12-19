@@ -546,6 +546,29 @@
       </button>
     </section>
 
+    <section id="confirmDeleteModal" class="modal" aria-hidden="true">
+      <div id="confirmDeleteCard" class="modalCard modalCardCompact">
+        <div class="modalHeader">
+          <h2>CONFIRMAR EXCLUSÃO</h2>
+          <button type="button" id="closeConfirmDeleteBtn" aria-label="Fechar confirmação">
+            <img src="../../assets/icons/close.svg" alt="Fechar" />
+          </button>
+        </div>
+    
+        <div class="divisoriaModalAmarela"></div>
+    
+        <div id="confirmDeleteBody">
+          <p id="confirmDeleteMessage">Tem certeza de que deseja excluir este item?</p>
+          <p id="confirmDeleteTarget" data-entity-type="" data-entity-id=""></p>
+        </div>
+    
+        <div id="confirmDeleteActions">
+          <button type="button" id="cancelDeleteBtn">CANCELAR</button>
+          <button type="button" id="confirmDeleteBtn">EXCLUIR</button>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <script src="src/js/script.js"></script>
